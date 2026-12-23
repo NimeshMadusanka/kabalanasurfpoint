@@ -1,0 +1,32 @@
+---
+import { nav, site, waLink } from '../data/site';
+import Logo from './Logo.astro';
+import Wave from './Wave.astro';
+const year = new Date().getFullYear();
+---
+<footer class="relative mt-24 bg-reef-deep text-sand/80">
+  <Wave class="absolute -top-[59px] left-0 h-[60px] w-full text-reef-deep" />
+  <div class="container-x grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <a href="/" class="flex items-center gap-2.5 font-display text-2xl text-sand"><Logo class="h-10 w-10" />{site.name}</a>
+      <p class="mt-4 max-w-sm">Surf lessons, surf camps and local guiding at The Rock — Kabalana beach, Ahangama, Sri Lanka.</p>
+      <a href={waLink(`Hi ${site.name}! I have a question.`)} class="btn-primary mt-6" rel="noopener" target="_blank">Chat on WhatsApp</a>
+    </div>
+    <nav aria-label="Footer">
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-widest text-foam">Explore</h2>
+      <ul class="mt-4 space-y-2">
+        {nav.map((n) => <li><a class="hover:text-coral" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <address class="not-italic">
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-widest text-foam">Find us</h2>
+      <p class="mt-4">{site.address.street}<br />{site.address.locality} {site.address.postalCode}<br />Sri Lanka</p>
+      <p class="mt-3"><a class="hover:text-coral" href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p><a class="hover:text-coral" href={`tel:+${site.whatsapp}`}>{site.phoneDisplay}</a></p>
+      <p class="mt-3 text-sm text-sand/60">Open daily {site.openingHours.replace('Mo-Su ', '')}</p>
+    </address>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="container-x py-6 text-sm text-sand/80">© {year} {site.name}. Be kind to the reef and the locals. · <a href="/credits/" class="underline-offset-2 hover:underline">Photo credits</a></p>
+  </div>
+</footer>

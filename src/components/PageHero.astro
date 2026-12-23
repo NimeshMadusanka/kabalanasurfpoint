@@ -1,0 +1,29 @@
+---
+import Photo from './Photo.astro';
+import type { PhotoSlug } from '../data/photos';
+interface Props { eyebrow: string; title: string; intro: string; crumbs?: { name: string; path: string }[]; photo?: PhotoSlug }
+const { eyebrow, title, intro, crumbs = [], photo = 'ahangama-reef' } = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-reef-deep text-sand">
+  <Photo slug={photo} priority sizes="100vw" class="!absolute inset-0 -z-20 h-full w-full" imgClass="kenburns" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-reef-deep/95 via-reef-deep/75 to-reef-deep/30"></div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-reef-deep/80 to-transparent"></div>
+  <div class="container-x pb-20 pt-36 sm:pb-28 sm:pt-44">
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="mb-8 text-sm text-sand/80">
+        <ol class="flex flex-wrap gap-2">
+          <li><a href="/" class="hover:text-coral">Home</a></li>
+          {crumbs.map((c, i) => (
+            <li class="flex gap-2"><span aria-hidden="true">/</span>
+              {i === crumbs.length - 1 ? <span aria-current="page" class="text-sand">{c.name}</span> : <a href={c.path} class="hover:text-coral">{c.name}</a>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <p class="eyebrow !text-coral">{eyebrow}</p>
+    <h1 class="mt-4 max-w-4xl text-[clamp(2.6rem,6.5vw,5.5rem)] font-bold leading-[0.95] !text-white">{title}</h1>
+    <p class="mt-6 max-w-2xl text-lg text-sand/90 sm:text-xl">{intro}</p>
+    <slot />
+  </div>
+</section>

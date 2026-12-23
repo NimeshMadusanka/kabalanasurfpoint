@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import { photos, type PhotoSlug } from '../data/photos';
+
+interface Props {
+  slug: PhotoSlug;
+  class?: string;
+  imgClass?: string;
+  sizes?: string;
+  widths?: number[];
+  priority?: boolean;
+  caption?: boolean; // show place + credit chip
+}
+const { slug, class: cls, imgClass, sizes = '(min-width: 1024px) 50vw, 100vw', widths = [480, 800, 1200, 1600, 2400], priority = false, caption = false } = Astro.props;
+const p = photos[slug];
+---
+<figure class:list={['relative overflow-hidden', cls]}>
+  <Picture
+    src={p.src}
+    alt={p.alt}
+    formats={['avif', 'webp']}
+    {widths}
+    {sizes}
+    quality={70}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    decoding={priority ? 'sync' : 'async'}
+    class:list={['h-full w-full object-cover', imgClass]}
+  />
+  {caption && (
+    <figcaption class="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-black/45 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md">
+      {p.local ? `📍 ${p.place}` : 'Illustrative'} · <a href="/credits/" class="underline-offset-2 hover:underline">© {p.author}</a>
+    </figcaption>
+  )}
+  <slot />
+</figure>

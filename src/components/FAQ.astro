@@ -1,0 +1,16 @@
+---
+import { faqs as defaultFaqs } from '../data/site';
+interface Props { items?: { q: string; a: string }[] }
+const { items = defaultFaqs } = Astro.props;
+---
+<div class="divide-y divide-reef/10 rounded-3xl bg-white/70 ring-1 ring-reef/10">
+  {items.map((f) => (
+    <details class="group px-6 py-5 sm:px-8">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-reef [&::-webkit-details-marker]:hidden">
+        <h3 class="font-sans text-lg font-semibold">{f.q}</h3>
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-coral-dark transition group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="mt-3 max-w-3xl text-ink/75">{f.a}</p>
+    </details>
+  ))}
+</div>

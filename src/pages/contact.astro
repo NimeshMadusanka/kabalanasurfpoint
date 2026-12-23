@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Map from '../components/Map.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site } from '../data/site';
+import { businessSchema } from '../data/schema';
+const crumbs = [{ name: 'Contact', path: '/contact/' }];
+---
+<BaseLayout
+  title="Contact & Booking — Kabalana Surf Point, Ahangama"
+  description="Contact Kabalana Surf Point in Ahangama, Sri Lanka. Book surf lessons and surf camp on WhatsApp, email us, or find The Rock at Kabalana beach on the map."
+  schema={[{ '@type': 'ContactPage', about: businessSchema() }]}
+  breadcrumbs={crumbs}
+>
+  <PageHero photo="ahangama-beach" eyebrow="Contact" title="Book your Kabalana surf session" {crumbs}
+    intro="WhatsApp is the fastest way to reach us. We usually reply within the hour, between dawn patrol sessions." />
+  <section class="container-x grid gap-10 py-16 lg:grid-cols-[1fr_1.3fr]">
+    <div class="space-y-5">
+      <div class="card">
+        <h2 class="text-2xl font-semibold">WhatsApp</h2>
+        <p class="mt-2 text-ink/70">Send your dates, group size and surf level.</p>
+        <WhatsAppButton text={`Hi ${site.name}! I'd like to book.\nDates: \nPeople: \nLevel: `} label="Message us on WhatsApp" class="mt-5" />
+      </div>
+      <div class="card">
+        <h2 class="text-2xl font-semibold">Email & phone</h2>
+        <p class="mt-2"><a class="font-semibold text-coral-dark underline" href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p><a class="font-semibold text-coral-dark underline" href={`tel:+${site.whatsapp}`}>{site.phoneDisplay}</a></p>
+      </div>
+      <div class="card">
+        <h2 class="text-2xl font-semibold">Address</h2>
+        <address class="mt-2 not-italic text-ink/75">{site.name}<br />{site.address.street}<br />{site.address.locality} {site.address.postalCode}, Sri Lanka</address>
+        <p class="mt-2 text-sm text-ink/70">Open daily {site.openingHours.replace('Mo-Su ', '')}</p>
+      </div>
+    </div>
+    <div>
+      <h2 class="mb-5 text-3xl font-semibold">Map</h2>
+      <Map />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import { nav, site } from '../data/site';
+import Logo from './Logo.astro';
+const { transparent = false } = Astro.props as { transparent?: boolean };
+const path = Astro.url.pathname;
+---
+<header class:list={['fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4', transparent ? 'text-white' : 'text-reef-deep']} data-header>
+  <div
+    class:list={[
+      'mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full py-2 pl-4 pr-2 transition-all duration-500',
+      transparent ? 'bg-reef-deep/65 ring-1 ring-white/15 backdrop-blur-xl' : 'bg-white/80 ring-1 ring-reef/10 shadow-[0_10px_40px_-20px_rgba(7,31,39,0.4)] backdrop-blur-xl',
+    ]}
+    data-bar
+  >
+    <a href="/" class="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight" aria-label={`${site.name} — home`}>
+      <Logo class="h-8 w-8" />
+      <span>Kabalana<span class="text-coral">.</span>surf</span>
+    </a>
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1 text-[0.92rem] font-medium">
+        {nav.map((n) => (
+          <li>
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}
+              class="rounded-full px-3.5 py-2 opacity-85 transition hover:bg-current/10 hover:opacity-100 aria-[current=page]:bg-current/10 aria-[current=page]:opacity-100">{n.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="/packages/" class="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">Book a session</a>
+      <details class="group relative lg:hidden">
+        <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full bg-current/10 [&::-webkit-details-marker]:hidden" aria-label="Open menu">
+          <svg class="h-5 w-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          <svg class="hidden h-5 w-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </summary>
+        <nav aria-label="Mobile" class="absolute right-0 mt-3 w-[min(20rem,calc(100vw-1.5rem))] rounded-[1.75rem] bg-reef-deep/95 p-3 text-sand shadow-2xl backdrop-blur-xl">
+          <ul>{nav.map((n) => <li><a href={n.href} class="block rounded-2xl px-4 py-3 text-lg font-medium hover:bg-white/10">{n.label}</a></li>)}</ul>
+          <a href="/packages/" class="btn-primary mt-2 w-full">Book a session</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+{transparent && (
+  <script>
+    // Swap the glass bar to solid once the user scrolls past the hero.
+    const header = document.querySelector('[data-header]');
+    const bar = header?.querySelector('[data-bar]');
+    const onScroll = () => {
+      const solid = window.scrollY > window.innerHeight * 0.6;
+      header?.classList.toggle('text-white', !solid);
+      header?.classList.toggle('text-reef-deep', solid);
+      bar?.classList.toggle('bg-reef-deep/65', !solid);
+      bar?.classList.toggle('ring-white/15', !solid);
+      bar?.classList.toggle('bg-white/85', solid);
+      bar?.classList.toggle('shadow-xl', solid);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+)}

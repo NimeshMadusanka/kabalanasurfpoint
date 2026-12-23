@@ -1,0 +1,17 @@
+---
+import { seasons } from '../data/site';
+const label = { 3: 'Prime', 2: 'Good', 1: 'Off-season' } as const;
+const color = { 3: 'bg-reef text-sand', 2: 'bg-foam text-reef-deep', 1: 'bg-sand-dark text-ink/70' } as const;
+---
+<figure class="reveal">
+  <ol class="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-12" aria-label="Surf season at Kabalana, month by month">
+    {seasons.map((s) => (
+      <li class:list={['flex flex-col rounded-2xl p-3 text-center', color[s.rating]]} title={s.note}>
+        <span class="font-display text-lg font-semibold">{s.month}</span>
+        <span class="mt-1 text-xs font-medium">{label[s.rating]}</span>
+        <span class="sr-only">: {s.note}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="mt-3 text-sm text-ink/70">South coast season at Kabalana. Hover or tap a month for notes. From May to September, the south-west monsoon brings onshore winds, so most surfers head to Arugam Bay on the east coast.</figcaption>
+</figure>

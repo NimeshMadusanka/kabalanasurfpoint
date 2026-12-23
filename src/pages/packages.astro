@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PackageCard from '../components/PackageCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { packages } from '../data/site';
+import { businessSchema, catalogSchema } from '../data/schema';
+
+const crumbs = [{ name: 'Packages & Prices', path: '/packages/' }];
+const groups = [
+  { id: 'lessons', title: 'Surf lessons', list: packages.filter((p) => p.category === 'lesson') },
+  { id: 'camps', title: 'Surf camp packages', list: packages.filter((p) => p.category === 'camp') },
+  { id: 'guiding', title: 'Guiding & rentals', list: packages.filter((p) => p.category === 'guiding' || p.category === 'rental') },
+];
+---
+<BaseLayout
+  title="Surf Packages & Prices — Kabalana, Ahangama"
+  description="Kabalana surf packages and prices: lessons from $35, 5-day courses, guided sessions at The Rock, board rental and 3–7 night surf camps. Book on WhatsApp."
+  schema={[{ ...businessSchema(), hasOfferCatalog: catalogSchema() }]}
+  breadcrumbs={crumbs}
+>
+  <PageHero photo="run-to-surf" eyebrow="Packages & prices" title="Surf packages at Kabalana" {crumbs}
+    intro="Pick a package and tap “Book”. WhatsApp opens with your package already filled in. Add your dates and we'll confirm availability, usually within the hour.">
+    <nav aria-label="Package categories" class="mt-8 flex flex-wrap gap-3">
+      {groups.map((g) => <a href={`#${g.id}`} class="btn-ghost !py-2 text-sm">{g.title}</a>)}
+    </nav>
+  </PageHero>
+
+  {groups.map((g) => (
+    <section id={g.id} class="container-x scroll-mt-24 py-16">
+      <SectionHeading eyebrow={`${g.list.length} options`} title={g.title} />
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {g.list.map((p) => <PackageCard pkg={p} />)}
+      </div>
+    </section>
+  ))}
+
+  <section class="container-x">
+    <div class="card text-ink/75">
+      <h2 class="text-2xl font-semibold">Good to know</h2>
+      <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+        <li>• Prices are in USD per person unless stated. We accept cash in LKR, USD or EUR, and cards.</li>
+        <li>• Free cancellation up to 48 hours before a lesson.</li>
+        <li>• Lesson times follow the tide and wind for the best conditions.</li>
+        <li>• Groups of 4 or more: ask us about group rates.</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

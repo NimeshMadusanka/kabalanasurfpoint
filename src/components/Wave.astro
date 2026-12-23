@@ -1,0 +1,6 @@
+---
+const { class: cls, flip = false } = Astro.props as { class?: string; flip?: boolean };
+---
+<svg class:list={[cls, flip && 'rotate-180']} viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="currentColor" d="M0 34c120-22 240-30 360-18s240 34 360 30 240-34 360-38 240 14 360 22v30H0z" />
+</svg>

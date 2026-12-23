@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SpotFacts from '../components/SpotFacts.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site } from '../data/site';
+
+const crumbs = [{ name: 'Surf Forecast', path: '/surf-forecast/' }];
+const sources = [
+  { name: 'Surf-Forecast.com', desc: 'A 7-day swell, wind and tide table for The Rock, Kabalana.', href: 'https://www.surf-forecast.com/breaks/The-Rock-Kabalana' },
+  { name: 'Surfnerd', desc: 'Hourly surf forecast and spot info for The Rock, Kabalana.', href: 'https://www.surfnerd.com/surf-forecast/the-rock-kabalana' },
+  { name: 'Windy', desc: 'Live wind, swell and weather maps for the south coast.', href: `https://www.windy.com/${site.geo.lat}/${site.geo.lng}?waves,${site.geo.lat},${site.geo.lng},11` },
+];
+const read = [
+  ['Swell height & period', 'Look for 3–6 ft at 10+ seconds. Longer period means more powerful, better-organised waves at The Rock.'],
+  ['Swell direction', 'South-west (SW) is ideal. Southerly swells still work but are less even.'],
+  ['Wind', 'Light north-easterly (NE) is offshore. Anything from the south or west makes it choppy.'],
+  ['Tide', 'Plan your session from low to mid tide. Check the tide chart and avoid the very bottom of a spring low.'],
+];
+---
+<BaseLayout
+  title="Kabalana Surf Forecast & Report — The Rock"
+  description="Kabalana surf forecast for The Rock, Ahangama: live swell, wind and tide sources, how to read them, and today's surf report from locals on WhatsApp."
+  breadcrumbs={crumbs}
+>
+  <PageHero photo="reef-wave" eyebrow="Surf report" title="Kabalana surf forecast" {crumbs}
+    intro="Live forecast links for The Rock, plus a local's guide to reading the numbers. Want a real eyes-on-the-water report? Message us.">
+    <WhatsAppButton text={`Hi ${site.name}! How's the surf at The Rock today?`} label="Get today's surf report" class="mt-8" />
+  </PageHero>
+
+  <section class="container-x py-16">
+    <SectionHeading eyebrow="Live data" title="Forecast sources for The Rock" />
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {sources.map((s) => (
+        <a href={s.href} target="_blank" rel="noopener" class="reveal card group transition hover:-translate-y-1">
+          <h3 class="text-2xl font-semibold group-hover:text-coral-dark">{s.name} ↗</h3>
+          <p class="mt-2 text-ink/70">{s.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-x py-10">
+    <SectionHeading eyebrow="How to read it" title="What good looks like at Kabalana" />
+    <dl class="mt-10 grid gap-5 sm:grid-cols-2">
+      {read.map(([k, v]) => (
+        <div class="reveal card"><dt class="text-xl font-semibold text-reef">{k}</dt><dd class="mt-2 text-ink/70">{v}</dd></div>
+      ))}
+    </dl>
+    <div class="mt-14"><SpotFacts /></div>
+    <p class="mt-8 text-ink/70">For the full picture, read the <a class="font-semibold text-coral-dark underline" href="/kabalana-surf-guide/">Kabalana surf guide</a>.</p>
+  </section>
+</BaseLayout>

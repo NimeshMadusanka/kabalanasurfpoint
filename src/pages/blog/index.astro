@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { getCollection } from 'astro:content';
+import Photo from '../../components/Photo.astro';
+import type { PhotoSlug } from '../../data/photos';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.date - +a.data.date);
+const crumbs = [{ name: 'Journal', path: '/blog/' }];
+---
+<BaseLayout
+  title="Kabalana Surf Journal — Tips & Season Guides"
+  description="Surf tips, season guides and stories from Kabalana surf point and Ahangama, Sri Lanka: the best time to surf, beginner advice and spot comparisons."
+  breadcrumbs={crumbs}
+>
+  <PageHero photo="midigama-sunset" eyebrow="Journal" title="Kabalana surf journal" {crumbs} intro="Local knowledge from the line-up: seasons, spots, technique and life in Ahangama." />
+  <section class="container-x grid gap-6 py-16 md:grid-cols-2 lg:grid-cols-3">
+    {posts.map((p) => (
+      <a href={`/blog/${p.id}/`} class="reveal group flex flex-col">
+        <Photo slug={p.data.image as PhotoSlug} class="mb-5 aspect-[4/3] rounded-[1.75rem]" imgClass="img-zoom" sizes="(min-width: 1024px) 33vw, 100vw" widths={[480, 800]} />
+        <p class="text-sm text-ink/70"><time datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
+        <h2 class="mt-2 text-2xl font-semibold group-hover:text-coral-dark">{p.data.title}</h2>
+        <p class="mt-3 flex-1 text-ink/70">{p.data.description}</p>
+        <span class="mt-5 font-semibold text-reef">Read →</span>
+      </a>
+    ))}
+  </section>
+</BaseLayout>

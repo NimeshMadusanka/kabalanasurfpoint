@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import { photos, type PhotoSlug } from '../data/photos';
+const crumbs = [{ name: 'Photo credits', path: '/credits/' }];
+const list = Object.entries(photos) as [PhotoSlug, (typeof photos)[PhotoSlug]][];
+---
+<BaseLayout title="Photo Credits" description="Credits and licences for the photographs used on the Kabalana Surf Point website." breadcrumbs={crumbs}>
+  <PageHero photo="midigama-sunset" eyebrow="Credits" title="Photo credits" {crumbs}
+    intro="Photos from Wikimedia Commons, used under their open licences. Photos marked 📍 were taken around Ahangama, Weligama and Midigama. The others are illustrative surf photos from elsewhere." />
+  <section class="container-x grid gap-6 py-16 sm:grid-cols-2 lg:grid-cols-3">
+    {list.map(([slug, p]) => (
+      <article class="card !p-0 overflow-hidden">
+        <Photo {slug} class="aspect-[3/2]" sizes="(min-width: 1024px) 33vw, 100vw" widths={[480, 800]} />
+        <div class="p-5 text-sm">
+          <h2 class="font-sans text-base font-semibold text-reef-deep">{p.local ? `📍 ${p.place}` : `Illustrative${p.place ? ` · ${p.place}` : ''}`}</h2>
+          <p class="mt-1 text-ink/75">{p.alt}</p>
+          <p class="mt-3 text-ink/80">
+            Photo: {p.author} ·{' '}
+            {p.licenseUrl ? <a class="text-coral-dark underline" href={p.licenseUrl} rel="license noopener" target="_blank">{p.license}</a> : p.license}
+            {' '}· <a class="text-coral-dark underline" href={p.source} target="_blank" rel="noopener">Source</a>
+          </p>
+          {p.license.includes('SA') && <p class="mt-1 text-xs text-ink/70">Resized and cropped. Adaptations shared under the same licence.</p>}
+        </div>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

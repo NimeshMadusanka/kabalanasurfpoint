@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PackageCard from '../components/PackageCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FAQ from '../components/FAQ.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site, packages } from '../data/site';
+import { serviceSchema, faqSchema } from '../data/schema';
+
+const lessons = packages.filter((p) => p.category === 'lesson' || p.category === 'guiding');
+const crumbs = [{ name: 'Surf Lessons', path: '/surf-lessons/' }];
+const lessonFaqs = [
+  { q: 'Do I need to be able to swim?', a: 'Yes, you should be comfortable swimming in the ocean. Beginner lessons take place in waist-deep water on the inside of Kabalana beach.' },
+  { q: 'How long until I can stand up?', a: 'Most students stand up during their first lesson. After about five sessions, many are ready to catch unbroken green waves.' },
+  { q: 'What age can kids start?', a: 'We teach confident swimmers from about 7 years old in private or family lessons.' },
+  { q: 'What time are lessons?', a: 'We schedule lessons around the tide and wind, usually early morning (6:30–9:30) or late afternoon, when conditions are best.' },
+];
+const steps = [
+  ['Land', 'Safety, ocean reading, board handling and pop-up drills on the sand.'],
+  ['White water', 'Catch broken waves on a soft-top and learn to stand and steer.'],
+  ['Green waves', 'Paddle out, position yourself and catch unbroken waves.'],
+  ['The reef', 'Guided sessions at The Rock once you’re ready to graduate.'],
+];
+---
+<BaseLayout
+  title="Surf Lessons in Kabalana & Ahangama, Sri Lanka"
+  description="Surf lessons at Kabalana beach, Ahangama, Sri Lanka from $35. Beginner lessons, 5-day courses, intermediate coaching, private lessons and guided sessions at The Rock."
+  schema={[serviceSchema('Surf lessons in Kabalana', 'Beginner, intermediate and private surf lessons at Kabalana beach, Ahangama, Sri Lanka.', lessons), faqSchema(lessonFaqs)]}
+  breadcrumbs={crumbs}
+>
+  <PageHero photo="surf-lesson" eyebrow="Surf school" title="Surf lessons at Kabalana beach" {crumbs}
+    intro="Learn to surf on the warm, forgiving inside waves of Kabalana with local coaches, then progress all the way out to The Rock.">
+    <WhatsAppButton text={`Hi ${site.name}! I'd like to book a surf lesson. Dates: `} label="Book a lesson" class="mt-8" />
+  </PageHero>
+
+  <section class="container-x py-20">
+    <SectionHeading eyebrow="Your progression" title="From first pop-up to reef break" />
+    <ol class="mt-12 grid gap-5 md:grid-cols-4">
+      {steps.map(([t, d], i) => (
+        <li class="reveal card">
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-coral font-display text-xl text-reef-deep">{i + 1}</span>
+          <h3 class="mt-4 text-2xl font-semibold">{t}</h3>
+          <p class="mt-2 text-ink/70">{d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container-x pb-20">
+    <SectionHeading eyebrow="Lessons & prices" title="Choose your surf lesson" intro="Every lesson includes a board and rash vest. Prices are in USD. We also accept LKR and EUR." />
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {lessons.map((p) => <PackageCard pkg={p} />)}
+    </div>
+  </section>
+
+  <section class="container-x pb-10">
+    <SectionHeading eyebrow="Questions" title="Surf lesson FAQ" />
+    <div class="mt-8"><FAQ items={lessonFaqs} /></div>
+    <p class="mt-8 text-ink/70">New to surfing? Read our <a class="font-semibold text-coral-dark underline" href="/blog/beginner-guide-surfing-ahangama/">beginner's guide to surfing in Ahangama</a>.</p>
+  </section>
+</BaseLayout>

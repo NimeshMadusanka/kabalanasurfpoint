@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PackageCard from '../components/PackageCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FAQ from '../components/FAQ.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site, packages } from '../data/site';
+import { serviceSchema, faqSchema } from '../data/schema';
+
+const camps = packages.filter((p) => p.category === 'camp');
+const crumbs = [{ name: 'Surf Camp', path: '/surf-camp/' }];
+const day = [
+  ['06:00', 'Dawn patrol', 'Coffee, then surf the cleanest offshore conditions of the day.'],
+  ['09:30', 'Breakfast', 'Fresh tropical fruit, hoppers or a full Western breakfast.'],
+  ['11:00', 'Theory & video', 'Watch your rides back and learn what to work on.'],
+  ['13:00', 'Free time', 'Café-hop Ahangama, nap in a hammock or visit Galle Fort.'],
+  ['16:00', 'Afternoon session', 'A second surf when the tide and wind allow.'],
+  ['18:30', 'Sunset & dinner', 'Rice and curry with the crew as the sun drops behind The Rock.'],
+];
+const campFaqs = [
+  { q: 'What kind of rooms are included?', a: 'Packages are priced for twin-share rooms with air-conditioning and private bathrooms a short walk from Kabalana beach. Private rooms are available for a supplement.' },
+  { q: 'Do I need surf experience for the surf camp?', a: 'No. Camps are for all levels. We split groups by ability, from first-timers on the inside to guided sessions at The Rock.' },
+  { q: 'Can you pick me up from the airport?', a: 'Yes. The 5-night camp includes a one-way airport transfer and the 7-night week includes return transfers. We can add transfers to any package.' },
+  { q: 'What if there are no waves?', a: 'In season there is almost always something rideable within 15 minutes of Kabalana. On a flat day we swap the surf for a day trip, a yoga session or a snorkel at the reef.' },
+];
+---
+<BaseLayout
+  title="Kabalana Surf Camp — 3, 5 & 7 Night Packages"
+  description="Kabalana surf camp packages in Ahangama, Sri Lanka from $290: accommodation near The Rock, daily surf lessons, video analysis, meals and airport transfers. All levels."
+  schema={[serviceSchema('Surf camp in Kabalana', 'All-inclusive surf camp packages with accommodation, lessons and transfers at Kabalana, Ahangama.', camps), faqSchema(campFaqs)]}
+  breadcrumbs={crumbs}
+>
+  <PageHero photo="golden-hour" eyebrow="Surf camp & stay" title="Kabalana surf camp" {crumbs}
+    intro="Wake up minutes from the break, surf twice a day with your coach, eat well and fall asleep to the sound of the reef. Packages for every level.">
+    <WhatsAppButton text={`Hi ${site.name}! I'm interested in your surf camp. Dates: `} label="Check camp dates" class="mt-8" />
+  </PageHero>
+
+  <section class="container-x py-20">
+    <SectionHeading eyebrow="Packages" title="Choose your surf camp" intro="Prices are per person in twin-share rooms. Ask us about solo rooms, couples and groups." />
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {camps.map((p) => <PackageCard pkg={p} />)}
+    </div>
+  </section>
+
+  <section class="bg-white/40 py-20">
+    <div class="container-x">
+      <SectionHeading eyebrow="A day at camp" title="What a surf day looks like" />
+      <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {day.map(([t, h, d]) => (
+          <li class="reveal card flex gap-5">
+            <span class="font-display text-2xl text-coral-dark">{t}</span>
+            <div><h3 class="text-xl font-semibold">{h}</h3><p class="mt-1 text-ink/70">{d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="container-x py-20">
+    <SectionHeading eyebrow="Questions" title="Surf camp FAQ" />
+    <div class="mt-8"><FAQ items={campFaqs} /></div>
+  </section>
+</BaseLayout>

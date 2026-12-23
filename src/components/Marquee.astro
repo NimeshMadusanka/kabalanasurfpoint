@@ -1,0 +1,11 @@
+---
+const items = ['A-frame reef break', 'Lefts & rights', 'Nov – Apr season', 'Offshore NE mornings', 'Water 27–29°C', 'Lessons from $35', 'Ahangama · Sri Lanka', 'Surf camp 3–7 nights'];
+const { class: cls } = Astro.props as { class?: string };
+---
+<div class:list={['marquee-wrap overflow-hidden', cls]} aria-hidden="true">
+  <div class="marquee flex w-max gap-10 py-5 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+    {[...items, ...items].map((t) => (
+      <span class="flex items-center gap-10 whitespace-nowrap">{t}<svg class="h-5 w-5 text-coral" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6H22l-6.2 4.6 2.4 7.6-6.2-4.7-6.2 4.7 2.4-7.6L2 9.6h7.6z"/></svg></span>
+    ))}
+  </div>
+</div>

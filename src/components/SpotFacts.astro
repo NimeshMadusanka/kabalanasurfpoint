@@ -1,0 +1,23 @@
+---
+import { spot } from '../data/site';
+const facts = [
+  { k: 'Wave', v: spot.type, icon: '🌊' },
+  { k: 'Direction', v: spot.direction, icon: '↔️' },
+  { k: 'Best tide', v: spot.bestTide, icon: '🌙' },
+  { k: 'Best swell', v: spot.bestSwell, icon: '🧭' },
+  { k: 'Best wind', v: spot.bestWind, icon: '🍃' },
+  { k: 'Season', v: spot.season, icon: '☀️' },
+  { k: 'Size', v: spot.size, icon: '📏' },
+  { k: 'Bottom', v: spot.bottom, icon: '🪸' },
+];
+---
+<dl class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+  {facts.map((f, i) => (
+    <div class:list={['reveal rounded-[1.5rem] p-6', i === 0 ? 'col-span-2 bg-reef-deep text-sand' : 'bg-sand', i === 5 && 'col-span-2', i === 6 && 'col-span-2 lg:col-span-1', i === 7 && 'col-span-2 lg:col-span-3']}>
+      <dt class:list={['flex items-center gap-2 text-sm font-semibold uppercase tracking-widest', i === 0 ? 'text-foam' : 'text-coral-dark']}>
+        <span aria-hidden="true">{f.icon}</span>{f.k}
+      </dt>
+      <dd class:list={['mt-2 font-display text-lg sm:text-xl font-semibold tracking-tight', i === 0 ? 'text-white text-3xl' : 'text-reef-deep']}>{f.v}</dd>
+    </div>
+  ))}
+</dl>

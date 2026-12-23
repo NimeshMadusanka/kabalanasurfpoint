@@ -1,0 +1,9 @@
+---
+import { site } from '../data/site';
+const { title = 'Map of Kabalana surf point, Ahangama' } = Astro.props as { title?: string };
+const src = `https://maps.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=15&output=embed`;
+---
+<div class="reveal overflow-hidden rounded-3xl ring-1 ring-reef/10 shadow-xl">
+  <iframe {src} {title} class="aspect-[4/3] w-full sm:aspect-[16/9]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<a class="mt-3 inline-block text-sm font-medium text-coral-dark underline underline-offset-4" href={`https://www.google.com/maps/dir/?api=1&destination=${site.geo.lat},${site.geo.lng}`} target="_blank" rel="noopener">Get directions in Google Maps →</a>

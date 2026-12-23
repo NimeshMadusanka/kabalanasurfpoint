@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kabalanasurfpoint.com/sitemap-index.xml

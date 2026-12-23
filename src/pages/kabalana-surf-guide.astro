@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SpotFacts from '../components/SpotFacts.astro';
+import SeasonTable from '../components/SeasonTable.astro';
+import FAQ from '../components/FAQ.astro';
+import Map from '../components/Map.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import Photo from '../components/Photo.astro';
+import { site, faqs } from '../data/site';
+import { spotSchema, faqSchema, businessId } from '../data/schema';
+
+const crumbs = [{ name: 'Kabalana Surf Guide', path: '/kabalana-surf-guide/' }];
+const title = 'Kabalana Surf Point Guide: The Rock, Ahangama';
+const description = 'The complete guide to Kabalana surf point (The Rock) in Ahangama, Sri Lanka: wave type, best tide, swell, wind, season, hazards, how to get there and nearby breaks.';
+
+const guideFaqs = faqs.slice(0, 4);
+const schema = [
+  {
+    '@type': 'Article',
+    headline: title,
+    description,
+    about: spotSchema(),
+    author: { '@id': businessId },
+    publisher: { '@id': businessId },
+    datePublished: '2026-12-01',
+    dateModified: '2026-12-07',
+    mainEntityOfPage: new URL('/kabalana-surf-guide/', Astro.site).href,
+  },
+  faqSchema(guideFaqs),
+];
+
+const toc = [
+  ['overview', 'Overview'],
+  ['the-wave', 'The wave'],
+  ['conditions', 'Best conditions'],
+  ['season', 'Season'],
+  ['hazards', 'Hazards & safety'],
+  ['getting-there', 'Getting there'],
+  ['nearby', 'Nearby surf spots'],
+  ['faq', 'FAQ'],
+];
+
+const nearby = [
+  { name: 'Coconuts (Midigama)', level: 'Intermediate', note: 'A fun right-hand reef wave a short tuk-tuk ride east.' },
+  { name: 'Midigama (Lazy Left & Ram’s Right)', level: 'Intermediate–Advanced', note: 'A few minutes east. Lazy Left is a cruisy left. Ram’s Right is a hollow, shallow right.' },
+  { name: 'Weligama Bay', level: 'Beginner', note: 'A sandy beach break about 15–20 minutes east and Sri Lanka’s classic learner spot.' },
+  { name: 'Kabalana Inside', level: 'Beginner', note: 'Softer re-forming waves inside The Rock, where our lessons run.' },
+];
+---
+<BaseLayout {title} {description} schema={schema} breadcrumbs={crumbs} type="article">
+  <PageHero photo="ahangama-reef" eyebrow="Surf spot guide" title="Kabalana Surf Point: The Rock" {crumbs}
+    intro="Everything you need to surf Sri Lanka’s favourite south-coast A-frame: how the wave breaks, when it works, where to paddle out and what to watch for." />
+
+  <div class="container-x grid gap-12 py-16 lg:grid-cols-[220px_1fr]">
+    <aside class="hidden lg:block">
+      <nav aria-label="On this page" class="sticky top-28 text-sm">
+        <p class="mb-3 font-semibold uppercase tracking-widest text-coral-dark">On this page</p>
+        <ul class="space-y-2 border-l border-reef/15">
+          {toc.map(([id, l]) => <li><a href={`#${id}`} class="-ml-px block border-l-2 border-transparent pl-4 text-ink/70 hover:border-coral hover:text-reef">{l}</a></li>)}
+        </ul>
+      </nav>
+    </aside>
+
+    <article class="prose-surf !max-w-none">
+      <section id="overview" class="scroll-mt-28">
+        <p class="!text-xl">
+          <strong>Kabalana surf point</strong>, which locals and surf forecasts call <strong>The Rock</strong>, is a reef break off
+          Kabalana beach in Ahangama, on the south coast of Sri Lanka. A shallow shelf of reef and rock focuses incoming
+          south-west swell into an A-frame peak with a right and a left. It sits between Galle and Weligama, has its own
+          café-and-surf-camp scene, and is the reason many experienced surfers base themselves in Ahangama for the season.
+        </p>
+        <div class="not-prose my-10"><SpotFacts /></div>
+      </section>
+
+      <section id="the-wave" class="scroll-mt-28">
+        <h2>The wave at The Rock</h2>
+        <p>
+          The Rock breaks as a peak, so you can go <strong>right or left</strong> off the same take-off. Which side
+          is better on a given day depends on the swell angle and tide. A straighter south-west swell gives an even
+          A-frame, while a more southerly swell tends to favour one side. On a clean groundswell, both directions offer
+          open faces with room for turns.
+        </p>
+        <p>
+          Waves start breaking properly at around chest height (2–3 ft) and The Rock handles bigger swells well, staying
+          rideable well above head high. The take-off is fast and can be thumpy over the shallowest part of the reef,
+          which is why it suits confident <strong>intermediate and advanced</strong> surfers best.
+        </p>
+        <h3>Who is it for?</h3>
+        <ul>
+          <li><strong>Advanced surfers:</strong> The Rock on a solid swell, with a fast take-off and an open face on both sides.</li>
+          <li><strong>Intermediates:</strong> Smaller, mid-tide days. Go with a <a href="/packages/#reef-guiding">local guide</a> for your first session.</li>
+          <li><strong>Beginners:</strong> The inside waves at Kabalana beach with a coach. See our <a href="/surf-lessons/">surf lessons</a>.</li>
+        </ul>
+      </section>
+
+      <section id="conditions" class="scroll-mt-28">
+        <h2>Best conditions</h2>
+        <table>
+          <thead><tr><th scope="col">Factor</th><th scope="col">Ideal</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><td>Swell direction</td><td>South-west</td><td>Hits the reef square-on and peaks evenly</td></tr>
+            <tr><td>Wind</td><td>North-east (offshore)</td><td>The NE monsoon grooms the face from Nov to Apr</td></tr>
+            <tr><td>Tide</td><td>Low to mid</td><td>High tide fills the wave in. Very low tide gets dangerously shallow</td></tr>
+            <tr><td>Time of day</td><td>Dawn to ~10am</td><td>Lightest, cleanest offshores</td></tr>
+            <tr><td>Size</td><td>3–6 ft</td><td>The sweet spot. It holds bigger swells for experienced surfers</td></tr>
+          </tbody>
+        </table>
+        <p>Check today’s numbers on our <a href="/surf-forecast/">Kabalana surf forecast</a> page.</p>
+      </section>
+
+      <section id="season" class="scroll-mt-28">
+        <h2>When to surf Kabalana</h2>
+        <p>
+          The main season is <strong>November to April</strong>. December to March is the most consistent period. From May
+          to September, the south-west monsoon brings onshore wind and rain to the south coast, and the surf crowd moves to
+          Arugam Bay on the east coast. Read our <a href="/blog/best-time-to-surf-kabalana/">month-by-month guide</a>.
+        </p>
+        <div class="not-prose my-8"><SeasonTable /></div>
+      </section>
+
+      <section id="hazards" class="scroll-mt-28">
+        <h2>Hazards & safety</h2>
+        <div class="not-prose my-8"><Photo slug="ahangama-reef" caption class="aspect-[16/9] rounded-[1.75rem]" sizes="(min-width: 1024px) 60vw, 100vw" widths={[800, 1200, 1600]} /></div>
+        <ul>
+          <li><strong>Shallow reef and rock:</strong> Wear booties, especially at low tide, and never jump off your board feet-first.</li>
+          <li><strong>Sea urchins:</strong> Like most Sri Lankan reefs, this one has urchins in its crevices. Paddle out through the channel, not over the reef.</li>
+          <li><strong>Crowds:</strong> Peak season mornings get busy. Respect the priority rules and the local surfers.</li>
+          <li><strong>Currents:</strong> On bigger days, water drains strongly through the channel. Know where it runs before you paddle out.</li>
+          <li><strong>Sun:</strong> At 6°N the UV is intense. Wear a rash vest and reef-safe sunscreen.</li>
+        </ul>
+        <p>Your first time at The Rock? A <a href="/packages/#reef-guiding">guided session</a> shows you the take-off spot, the channel and where not to fall.</p>
+      </section>
+
+      <section id="getting-there" class="scroll-mt-28">
+        <h2>How to get to Kabalana surf point</h2>
+        <p>
+          Kabalana beach is in <strong>Ahangama</strong>, on the A2 Galle–Matara coast road, between Koggala and Midigama.
+        </p>
+        <ul>
+          <li><strong>From Colombo airport (CMB):</strong> about 2.5–3 hours by private car via the Southern Expressway. We can arrange transfers.</li>
+          <li><strong>From Galle:</strong> about 30–40 minutes by car or tuk-tuk along the coast road.</li>
+          <li><strong>From Weligama:</strong> about 15–20 minutes by tuk-tuk.</li>
+          <li><strong>By train:</strong> Ahangama station is on the coastal line. Hop in a tuk-tuk for the final stretch to Kabalana.</li>
+        </ul>
+        <div class="not-prose my-8"><Map /></div>
+      </section>
+
+      <section id="nearby" class="scroll-mt-28">
+        <h2>Nearby surf spots</h2>
+        <div class="not-prose my-8 grid gap-4 sm:grid-cols-2">
+          <Photo slug="stilt-fishermen" caption class="aspect-[4/3] rounded-[1.75rem]" sizes="(min-width: 1024px) 30vw, 100vw" widths={[480, 800]} />
+          <Photo slug="weligama-bay" caption class="aspect-[4/3] rounded-[1.75rem]" sizes="(min-width: 1024px) 30vw, 100vw" widths={[480, 800]} />
+        </div>
+        <p>One of the best things about basing yourself at Kabalana is the number of waves within 15 minutes:</p>
+        <div class="not-prose my-6 grid gap-4 sm:grid-cols-2">
+          {nearby.map((n) => (
+            <div class="card">
+              <h3 class="text-xl font-semibold">{n.name}</h3>
+              <p class="mt-1 text-sm font-semibold text-coral-dark">{n.level}</p>
+              <p class="mt-2 text-ink/70">{n.note}</p>
+            </div>
+          ))}
+        </div>
+        <p>Comparing options? Read <a href="/blog/kabalana-vs-weligama/">Kabalana vs Weligama</a>.</p>
+      </section>
+
+      <section id="faq" class="scroll-mt-28">
+        <h2>Kabalana surf point FAQ</h2>
+        <div class="not-prose"><FAQ items={guideFaqs} /></div>
+      </section>
+
+      <div class="not-prose mt-14 rounded-3xl bg-reef p-8 text-sand sm:p-12">
+        <h2 class="text-3xl font-semibold !text-sand">Surf The Rock with a local</h2>
+        <p class="mt-3 max-w-xl text-sand/80">Tell us your level and dates, and we will match you with the right session, tide and board.</p>
+        <WhatsAppButton text={`Hi ${site.name}! I read your Kabalana surf guide and would like to surf The Rock. My level: `} label="Plan my session" class="mt-6" />
+      </div>
+    </article>
+  </div>
+</BaseLayout>
